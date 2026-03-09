@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" role="img" aria-label="Ortak Ag Kurucu">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0c8452"/>
+      <stop offset="100%" stop-color="#0f5f8f"/>
+    </linearGradient>
+  </defs>
+  <rect x="12" y="12" width="232" height="232" rx="48" fill="url(#bg)"/>
+  <rect x="54" y="62" width="64" height="64" rx="14" fill="none" stroke="#e8f7ef" stroke-width="10"/>
+  <rect x="138" y="130" width="64" height="64" rx="14" fill="none" stroke="#e8f7ef" stroke-width="10"/>
+  <path d="M117 95h22v22" fill="none" stroke="#cdeedf" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M138 130V95" fill="none" stroke="#cdeedf" stroke-width="8" stroke-linecap="round"/>
+</svg>
