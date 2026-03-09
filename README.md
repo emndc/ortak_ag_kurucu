@@ -1,0 +1,1 @@
+# ortak_ag_kurucu
