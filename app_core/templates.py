@@ -16,6 +16,7 @@ HTML = """
     --accent: #0b7a4b;
     --accent-2: #0e5d8a;
     --danger: #8a2f2f;
+    --table-header-bg: #f6f8f3;
 }
 * { box-sizing: border-box; }
 body {
@@ -161,6 +162,28 @@ pre {
 @media (max-width: 840px) {
     .grid { grid-template-columns: 1fr; }
 }
+.activity-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+}
+.activity-table th,
+.activity-table td {
+    text-align: left;
+    padding: 7px 10px;
+    border-bottom: 1px solid var(--line);
+}
+.activity-table thead th {
+    color: var(--muted);
+    font-weight: 600;
+    background: var(--table-header-bg);
+}
+.activity-table tbody tr:last-child td { border-bottom: none; }
+.cell-ts { white-space: nowrap; color: var(--muted); }
+.cell-level { font-weight: 600; }
+.row-error .cell-level { color: var(--danger); }
+.row-warn .cell-level { color: #7a5a0b; }
+.row-info .cell-level { color: var(--accent); }
 </style>
 </head>
 <body>
@@ -247,6 +270,32 @@ pre {
         <article class="card full status {{durum_sinifi}}">
             <h3>Durum</h3>
             <pre>{{mesaj}}</pre>
+        </article>
+
+        <article class="card full">
+            <h3>Son Aktiviteler</h3>
+            <table class="activity-table">
+                <thead>
+                    <tr>
+                        <th>Zaman</th>
+                        <th>Seviye</th>
+                        <th>Olay</th>
+                        <th>Detay</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for row in son_aktiviteler %}
+                    <tr class="row-{{ row.level | lower }}">
+                        <td class="cell-ts">{{ row.ts }}</td>
+                        <td class="cell-level">{{ row.level }}</td>
+                        <td>{{ row.event }}</td>
+                        <td class="muted">{{ row.details }}</td>
+                    </tr>
+                    {% else %}
+                    <tr><td colspan="4" class="muted">Henuz kayit yok.</td></tr>
+                    {% endfor %}
+                </tbody>
+            </table>
         </article>
     </section>
 </main>
