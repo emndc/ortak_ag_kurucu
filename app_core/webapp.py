@@ -1,6 +1,8 @@
 import os
 import secrets
+import socket
 import subprocess
+import sys
 import threading
 import time
 import webbrowser
@@ -10,6 +12,7 @@ from flask import Flask, abort, redirect, render_template_string, request, sessi
 from werkzeug.security import check_password_hash, generate_password_hash
 
 from .audit import db_hazirla, log_yaz
+from .gui import durum_guncelle, gui_baslat
 from .network_ops import admin_mi, ag_kur, ip_gecerli_mi, subnet_gecerli_mi, komut_calistir
 from .settings_store import ayar_kaydet, ayar_yukle
 from .templates import HTML, LOGIN_HTML
@@ -268,6 +271,24 @@ def run_panel():
     SONUC_MESAJI = "Panel hazir. Ag ayarini otomatik uygulamaz; istersen panelden uygula."
     log_yaz("Uygulama baslatildi")
 
-    threading.Thread(target=lambda: app.run(host="0.0.0.0", port=5000, use_reloader=False), daemon=True).start()
+    def flask_calistir():
+        app.run(host="0.0.0.0", port=5000, use_reloader=False)
+
+    flask_thread = threading.Thread(target=flask_calistir, daemon=True)
+    flask_thread.start()
+
+    # Flask sunucusunun ayaga kalkmasini bekle
+    for _ in range(20):
+        try:
+            with socket.create_connection(("localhost", 5000), timeout=0.5):
+                break
+        except OSError:
+            time.sleep(0.5)
     webbrowser.open("http://localhost:5000/login")
-    threading.Event().wait()
+    durum_guncelle("Panel hazir – http://localhost:5000")
+
+    def kapat():
+        log_yaz("Uygulama kapatildi")
+        sys.exit(0)
+
+    gui_baslat(kapat)
