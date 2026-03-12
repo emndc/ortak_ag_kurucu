@@ -9,7 +9,7 @@ import ipaddress
 from flask import Flask, abort, redirect, render_template_string, request, session
 from werkzeug.security import check_password_hash, generate_password_hash
 
-from .audit import db_hazirla, log_yaz
+from .audit import db_hazirla, log_yaz, son_kayitlar
 from .network_ops import admin_mi, ag_kur, ip_gecerli_mi, subnet_gecerli_mi, komut_calistir
 from .settings_store import ayar_kaydet, ayar_yukle
 from .templates import HTML, LOGIN_HTML
@@ -128,6 +128,7 @@ def index():
         mesaj=SONUC_MESAJI or "Hazir",
         ayar=AYAR,
         durum_sinifi=durum_sinifi,
+        son_aktiviteler=son_kayitlar(),
     )
 
 

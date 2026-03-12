@@ -41,6 +41,23 @@ def db_hazirla() -> None:
         conn.close()
 
 
+def son_kayitlar(limit: int = 20) -> list:
+    """Son audit kayitlarini yeni-eskiye sirali dondurur."""
+    try:
+        conn = sqlite3.connect(DB_DOSYASI)
+        conn.row_factory = sqlite3.Row
+        try:
+            rows = conn.execute(
+                "SELECT ts, level, event, details FROM audit_log ORDER BY id DESC LIMIT ?",
+                (limit,),
+            ).fetchall()
+            return [dict(r) for r in rows]
+        finally:
+            conn.close()
+    except Exception:
+        return []
+
+
 def log_yaz(mesaj: str, seviye: str = "INFO", detay: str = "") -> None:
     logger = _logger_hazirla()
     now = datetime.datetime.now().strftime("%Y-%m-%d %H:%M:%S")
